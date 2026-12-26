@@ -19,6 +19,7 @@ const Overview = () => {
   const [follow, setFollow] = useState("");
   const [lang, setLang] = useState("en");
   const [saved, setSaved] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
 
   if (!ready) return <div className={styles.page}><p className={styles.loading}>Getting your day ready…</p></div>;
 
@@ -31,7 +32,7 @@ const Overview = () => {
   const threads = [...new Set(msgs.map((m) => m.patientId))]
     .map((id) => ({ id, last: msgs.filter((m) => m.patientId === id).at(-1)! }))
     .sort((a, b) => b.last.at.localeCompare(a.last.at))
-    .slice(0, 4);
+    .slice(0, 3);
   const upcomingWeek = appts.filter((a) => a.status === "upcoming" && new Date(a.at).getTime() > now).length;
 
   const saveNote = (e: FormEvent) => {
@@ -43,8 +44,8 @@ const Overview = () => {
       followUp: pid && follow ? combine(follow, "09:00") : undefined,
       lang,
     });
-    setText(""); setFollow(""); setSaved(true);
-    setTimeout(() => setSaved(false), 2200);
+    setText(""); setFollow(""); setSaved(true); setNoteOpen(false);
+    setTimeout(() => setSaved(false), 2600);
   };
 
   return (
@@ -55,7 +56,9 @@ const Overview = () => {
         title={`${greeting(now)}, ${first(ME.replace("Dr. ", ""))}.`}
         sub={today.length ? `You have ${today.length} ${today.length === 1 ? "patient" : "patients"} today and ${unread} unread ${unread === 1 ? "message" : "messages"}.` : "Nothing booked today. Use the time to catch up on notes."}
         right={
-          <button type="button" className={styles.primary} onClick={() => setBooking(true)}>+ Book appointment</button>
+          <button type="button" className={`${styles.primary} ${styles.headBtn}`} aria-label="Book appointment" onClick={() => setBooking(true)}>
+            <span aria-hidden="true">+</span><span className={styles.btnTxt}> Book appointment</span>
+          </button>
         }
       />
 
@@ -104,10 +107,20 @@ const Overview = () => {
         </div>
 
         <div className={styles.col}>
-          <Card i={5} className={styles.pad}>
-            <h2 className={styles.h2}>Quick note</h2>
+          <Card i={5} className={`${styles.pad} ${styles.noteCard}`}>
+            {!noteOpen ? (
+              <button type="button" className={styles.noteBar} onClick={() => setNoteOpen(true)}>
+                <span aria-hidden="true">✎</span>
+                <span>{saved ? "Saved ✓ Write another" : "Write a note or reminder…"}</span>
+              </button>
+            ) : (
+              <>
+                <div className={styles.cardHead}>
+                  <h2 className={styles.h2}>Quick note</h2>
+                  <button type="button" className={styles.mini} onClick={() => setNoteOpen(false)}>Close</button>
+                </div>
             <form className={styles.form} onSubmit={saveNote}>
-              <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a note, or a reminder to chat or see a patient…" rows={3} maxLength={500} />
+              <textarea autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="Write a note, or a reminder to chat or see a patient…" rows={3} maxLength={500} />
               <div className={styles.row2}>
                 <label>
                   Patient
@@ -136,6 +149,8 @@ const Overview = () => {
                 </button>
               </div>
             </form>
+              </>
+            )}
           </Card>
 
           <Card i={6} className={styles.pad}>

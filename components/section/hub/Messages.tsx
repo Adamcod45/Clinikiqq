@@ -64,7 +64,7 @@ const Inner = () => {
     <div className={styles.page}>
       
       <PageHead eyebrow="Chat" title="Messages" sub="Chat with patients. Turn on SMS for patients who are not on the app." />
-      <div className={`${styles.chat} ${styles.rise}`} style={{ "--i": 1 } as React.CSSProperties}>
+      <div className={`${styles.chat} ${styles.rise}`} data-view={params.get("patient") ? "chat" : "list"} style={{ "--i": 1 } as React.CSSProperties}>
         <aside className={styles.threads}>
           <button type="button" className={styles.ghost} onClick={() => setAdding((v) => !v)}>+ New chat</button>
           {adding && (
@@ -101,6 +101,7 @@ const Inner = () => {
           {patient ? (
             <>
               <header className={styles.paneHead}>
+                <button type="button" className={styles.back} aria-label="Back to chats" onClick={() => router.replace("/dashboard/doctors/messages", { scroll: false })}>‹</button>
                 <Avatar src={patientPhoto(patient)} name={patient.name} size={42} />
                 <div>
                   <strong>{patient.name}</strong>

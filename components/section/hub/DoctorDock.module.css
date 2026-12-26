@@ -147,7 +147,12 @@
   85% { box-shadow: 0 0 0 2px #fff, 0 0 0 8px rgba(229, 72, 77, 0); }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 560px) {
+  .dock { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); padding: 0 10px; }
+  .bar { height: 60px; padding: 5px; }
+  .indicator { top: 5px; bottom: 5px; }
+  .item { gap: 2px; }
+  .item svg { width: 21px; height: 21px; }
   .label { font-size: 0.64rem; }
 }
 

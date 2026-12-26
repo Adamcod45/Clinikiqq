@@ -16,6 +16,7 @@ const Notes = () => {
   const [follow, setFollow] = useState("");
   const [lang, setLang] = useState("en");
   const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<"all" | "pinned" | "followups">("all");
 
   if (!ready) return <div className={styles.page}><p className={styles.loading}>Loading notes…</p></div>;
@@ -24,7 +25,7 @@ const Notes = () => {
     e.preventDefault();
     if (!text.trim()) return;
     addNote({ patientId: pid || null, text: text.trim(), followUp: pid && follow ? combine(follow, "09:00") : undefined, lang });
-    setText(""); setFollow("");
+    setText(""); setFollow(""); setOpen(false);
   };
 
   const term = q.trim().toLowerCase();
@@ -38,32 +39,42 @@ const Notes = () => {
       
       <PageHead eyebrow="Notes" title="Notes and reminders" sub="Pick a patient and a date, and the note turns into a booked follow-up with an SMS reminder." />
 
-      <Card i={1} className={styles.pad}>
-        <form className={styles.form} onSubmit={submit}>
-          <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="What do you want to remember?" rows={3} maxLength={500} />
-          <div className={styles.row3}>
-            <label>
-              Patient
-              <select value={pid} onChange={(e) => setPid(e.target.value)}>
-                <option value="">No patient</option>
-                {PATIENTS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-              </select>
-            </label>
-            <label>
-              See them on
-              <input type="date" value={follow} min={toDateInput(now)} onChange={(e) => setFollow(e.target.value)} disabled={!pid} />
-            </label>
-            <label>
-              SMS language
-              <select value={lang} onChange={(e) => setLang(e.target.value)} disabled={!pid || !follow}>
-                {SMS_LANGS.map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
-              </select>
-            </label>
-          </div>
-          <div className={styles.actions}>
-            <button type="submit" className={styles.primary} disabled={!text.trim()}>{pid && follow ? "Save and book follow-up" : "Save note"}</button>
-          </div>
-        </form>
+      <Card i={1} className={`${styles.pad} ${styles.noteCard}`}>
+        {!open ? (
+          <button type="button" className={styles.noteBar} onClick={() => setOpen(true)}>
+            <span aria-hidden="true">✎</span>
+            <span>Write a note or reminder…</span>
+          </button>
+        ) : (
+          <form className={styles.form} onSubmit={submit}>
+            <textarea autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="What do you want to remember?" rows={3} maxLength={500} />
+            <div className={styles.row2}>
+              <label>
+                Patient
+                <select value={pid} onChange={(e) => setPid(e.target.value)}>
+                  <option value="">No patient</option>
+                  {PATIENTS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                </select>
+              </label>
+              <label>
+                See them on
+                <input type="date" value={follow} min={toDateInput(now)} onChange={(e) => setFollow(e.target.value)} disabled={!pid} />
+              </label>
+            </div>
+            {pid && follow && (
+              <label>
+                SMS language
+                <select value={lang} onChange={(e) => setLang(e.target.value)}>
+                  {SMS_LANGS.map((l) => <option key={l.key} value={l.key}>{l.label}</option>)}
+                </select>
+              </label>
+            )}
+            <div className={styles.actions}>
+              <button type="button" className={styles.ghost} onClick={() => setOpen(false)}>Cancel</button>
+              <button type="submit" className={styles.primary} disabled={!text.trim()}>{pid && follow ? "Save and book follow-up" : "Save note"}</button>
+            </div>
+          </form>
+        )}
       </Card>
 
       <div className={styles.toolbar}>

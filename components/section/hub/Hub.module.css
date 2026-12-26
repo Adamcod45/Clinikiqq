@@ -307,3 +307,137 @@
   .rise, .tItem, .day, .appt, .bubble, .smsBox, .loading, .aurora i, .live i { animation: none !important; }
   .card, .note, .day, .appt { transition: none; }
 }
+
+/* ======================================================================
+   Phone layout. This app is used on phones first, so this block makes
+   everything denser: smaller type and padding, one column, 16px inputs
+   (so iOS does not zoom in), and no hover effects that stick on touch.
+   ====================================================================== */
+
+.noteBar { display: flex; align-items: center; gap: 10px; width: 100%; padding: 2px 0; border: 0; background: none; color: var(--ink2); font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer; }
+.noteBar span:first-child { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #e8f7ef; color: var(--primary); font-size: 1rem; }
+.noteCard.pad, .pad.noteCard { padding: 12px 14px; }
+.headBtn .btnTxt { display: inline; }
+.back { display: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #eef8f3; color: var(--primary); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+
+@media (hover: none) {
+  .card:hover, .note:hover, .appt:hover, .day:hover { transform: none; }
+  .card::after { display: none; }
+  .appt:hover { border-color: var(--line); box-shadow: none; }
+}
+
+@media (max-width: 600px) {
+  .stage { padding-bottom: 92px; }
+  .page { gap: 10px; padding: 14px 12px 4px; }
+  .aurora { height: 300px; }
+  .aurora i { width: 300px; height: 300px; filter: blur(60px); animation: none; }
+  .aurora i:nth-child(3) { display: none; }
+
+  /* heading row: title left, round "+" button right */
+  .pageHead { flex-wrap: nowrap; align-items: flex-start; gap: 10px; padding: 2px 0 0; }
+  .pageHead h1 { font-size: 1.45rem; }
+  .pageHead p { margin-top: 4px; font-size: 0.82rem; line-height: 1.4; }
+  .eyebrow { font-size: 0.64rem; }
+  .headBtn { flex-shrink: 0; width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 1.5rem; line-height: 1; }
+  .headBtn .btnTxt { display: none; }
+
+  /* cards */
+  .card, .note, .appt, .chat, .sheet { border-radius: 18px; }
+  .pad { padding: 14px; }
+  .cardHead { margin-bottom: 8px; }
+  .h2 { font-size: 0.98rem; }
+
+  /* four small counters in one row */
+  .stats { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stat { gap: 0; padding: 10px 6px 8px; text-align: center; align-items: center; border-radius: 16px; }
+  .stat::before { left: 50%; width: 22px; transform: translateX(-50%); }
+  .statLabel { margin-top: 2px; font-size: 0.56rem; letter-spacing: 0.04em; }
+  .statNum { font-size: 1.5rem; }
+  .stat small { display: none; }
+
+  /* up next */
+  .nextTop { margin-bottom: 10px; }
+  .nextWho { flex-wrap: nowrap; gap: 10px; margin-bottom: 12px; }
+  .nextWho h2 { font-size: 1.1rem; }
+  .nextWho p { font-size: 0.8rem; }
+  .nextTime { margin-left: auto; text-align: right; }
+  .nextTime strong { font-size: 1.15rem; }
+  .next .actions { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
+  .next .ghost, .next .primary { padding: 10px 6px; font-size: 0.8rem; }
+
+  /* timeline: tighter rows */
+  .timeline::before { display: none; }
+  .tItem { grid-template-columns: 44px 1fr 34px; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .tItem:last-child { border-bottom: 0; }
+  .dot { display: none; }
+  .tBody strong { font-size: 0.88rem; }
+  .tick { width: 34px; height: 34px; }
+
+  /* lists */
+  .rowLink, .followRow { padding: 6px 4px; gap: 10px; }
+
+  /* forms: 16px stops the iOS zoom-in on focus */
+  .form { gap: 10px; }
+  .form input, .form select, .form textarea, .toolbar input, .threads select, .composer input { padding: 10px 12px; font-size: 16px; }
+  .form textarea { min-height: 64px; }
+  .row2 { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row3 { grid-template-columns: 1fr; }
+  .actions .primary, .actions .ghost { flex: 1; padding: 11px 12px; }
+  .pill { padding: 7px 12px; font-size: 0.78rem; }
+
+  /* bottom sheet instead of a centred popup */
+  .backdrop { place-items: end center; padding: 0; }
+  .sheet { width: 100%; max-height: 92dvh; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); border-radius: 24px 24px 0 0; animation: sheetUp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .sheetHead { margin-bottom: 12px; }
+  .row2 input, .row2 select { min-width: 0; }
+
+  /* schedule */
+  .weekBar { gap: 6px; margin-bottom: 10px; }
+  .weekBar strong { font-size: 0.82rem; }
+  .weekBar .ghost { padding: 7px 11px; }
+  .week { gap: 4px; }
+  .day { padding: 8px 0 6px; border-radius: 14px; }
+  .day b { font-size: 1.05rem; }
+  .day small { font-size: 0.6rem; }
+  .agenda { gap: 8px; }
+  .appt { grid-template-columns: 52px 1fr; gap: 10px; padding: 10px 12px; }
+  .appt time { font-size: 0.84rem; }
+  .apptActions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .apptActions .mini { display: grid; place-items: center; margin: 0; padding: 8px 0; text-align: center; }
+  .apptTags { margin-top: 2px; }
+
+  /* notes */
+  .toolbar { gap: 8px; }
+  .toolbar input { flex: 1 1 100%; max-width: none; min-width: 0; }
+  .toolbar .pills { flex-wrap: nowrap; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .toolbar .pill { flex-shrink: 0; }
+  .noteGrid { grid-template-columns: 1fr; gap: 8px; }
+  .note { gap: 6px; padding: 12px; }
+  .note p { font-size: 0.88rem; line-height: 1.45; }
+  .noteTop { gap: 8px; }
+  .noteTop > :first-child { width: 28px; height: 28px; }
+  .mini { margin-left: 2px; padding: 6px 12px; }
+
+  /* chat: the list OR the conversation, never both */
+  .chat { display: block; height: calc(100dvh - 232px); min-height: 360px; border-radius: 18px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .chat[data-view="list"] .pane { display: none; }
+  .chat[data-view="chat"] .threads { display: none; }
+  .threads { height: 100%; max-height: none; padding: 10px; border: 0; }
+  .pane { height: 100%; }
+  .back { display: grid; place-items: center; flex-shrink: 0; }
+  .paneHead { gap: 8px; padding: 8px 10px; }
+  .paneHead .ghost { padding: 7px 12px; font-size: 0.78rem; }
+  .bubbles { padding: 12px; }
+  .bubble { max-width: 86%; padding: 8px 12px; }
+  .quick { padding: 0 10px 6px; }
+  .composer { gap: 8px; padding: 6px 10px 10px; }
+  .smsToggle { font-size: 0.74rem; }
+  .composer .primary { padding: 10px 16px; }
+}
+
+@keyframes sheetUp { from { transform: translateY(100%); } }
+
+@media (max-width: 360px) {
+  .statLabel { font-size: 0.5rem; }
+  .apptActions { grid-template-columns: repeat(2, 1fr); }
+}

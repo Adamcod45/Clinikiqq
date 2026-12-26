@@ -46,7 +46,11 @@ const Inner = () => {
         eyebrow="Schedule"
         title="Your appointments"
         sub="Book a patient, move a time, and the patient gets an SMS reminder in their language."
-        right={<button type="button" className={styles.primary} onClick={() => setModal({})}>+ Book appointment</button>}
+        right={
+          <button type="button" className={`${styles.primary} ${styles.headBtn}`} aria-label="Book appointment" onClick={() => setModal({})}>
+            <span aria-hidden="true">+</span><span className={styles.btnTxt}> Book appointment</span>
+          </button>
+        }
       />
 
       <Card i={1} className={styles.pad}>
