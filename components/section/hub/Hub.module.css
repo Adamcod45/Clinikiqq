@@ -441,3 +441,57 @@
   .statLabel { font-size: 0.5rem; }
   .apptActions { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ======================================================================
+   Chat: the list page, the conversation page and voice notes
+   ====================================================================== */
+.stageChat { padding-bottom: 0; background: #fff; }
+.narrow { max-width: 680px; }
+.pick { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font: inherit; font-size: 16px; }
+.inbox { margin: 0; padding: 6px; list-style: none; border: 1px solid rgba(27, 138, 90, 0.14); border-radius: 22px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 18px 36px -24px rgba(11, 46, 34, 0.3); }
+.inbox .thread { text-decoration: none; padding: 10px; }
+.inbox li + li { border-top: 1px solid var(--line); }
+.back { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: #eef8f3; color: var(--primary); font-size: 1.7rem; line-height: 1; text-decoration: none; }
+
+.convo { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; max-width: 760px; height: calc(100dvh - 64px); margin: 0 auto; background: #fff; }
+.convoHead { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: linear-gradient(#f4fbf8, #fff); }
+.convoWho { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.convoWho strong { font-size: 0.98rem; }
+.convoWho small { font-family: var(--mono); font-size: 0.7rem; color: var(--ink2); }
+.convo .bubbles { padding: 14px; background: linear-gradient(#fff, #f6fbf9); }
+.convo .composer { padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+.convo .quick { padding: 6px 12px 2px; background: #fff; }
+.quickOn { border-color: var(--primary) !important; background: var(--primary) !important; color: #fff !important; }
+.round { display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 46px; border: 0; border-radius: 50%; background: linear-gradient(180deg, #1c9561, #0f6a45); color: #fff; cursor: pointer; box-shadow: 0 8px 18px -8px rgba(27, 138, 90, 0.8); transition: transform 0.2s ease; }
+.round:active { transform: scale(0.92); }
+.voiceErr { margin: 0; padding: 8px 14px; background: #fff0f0; color: #b3262d; font-size: 0.82rem; }
+
+/* recording bar */
+.rec { display: flex; align-items: center; gap: 12px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--line); animation: rise 0.3s both; }
+.recCancel { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #c7323a; cursor: pointer; }
+.recDot { width: 11px; height: 11px; border-radius: 50%; background: #e5484d; animation: recPulse 1.1s ease-in-out infinite; }
+@keyframes recPulse { 50% { transform: scale(1.5); opacity: 0.45; } }
+.recTime { font-family: var(--mono); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.recWave { display: flex; flex: 1; align-items: center; justify-content: center; gap: 4px; height: 30px; }
+.recWave i { width: 4px; height: 100%; border-radius: 2px; background: var(--accent); animation: wave 0.9s ease-in-out infinite; transform-origin: center; }
+.recWave i:nth-child(2) { animation-delay: 0.1s; } .recWave i:nth-child(3) { animation-delay: 0.2s; } .recWave i:nth-child(4) { animation-delay: 0.3s; }
+.recWave i:nth-child(5) { animation-delay: 0.15s; } .recWave i:nth-child(6) { animation-delay: 0.25s; } .recWave i:nth-child(7) { animation-delay: 0.05s; }
+@keyframes wave { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+
+/* voice note bubble */
+.voice { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+.play { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 0; border-radius: 50%; cursor: pointer; background: var(--primary); color: #fff; }
+.mine .play { background: rgba(255, 255, 255, 0.95); color: var(--primary); }
+.bars { display: flex; flex: 1; align-items: center; gap: 2px; height: 28px; }
+.bars i { flex: 1; min-width: 2px; border-radius: 2px; background: currentColor; opacity: 0.3; transition: opacity 0.2s ease; }
+.bars i.on { opacity: 1; }
+.vdur { margin: 0 !important; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 600px) {
+  .convo { height: calc(100dvh - 54px); }
+  .convoHead { padding: 8px 10px; gap: 8px; }
+  .convo .bubbles { padding: 12px; }
+  .convo .composer { gap: 8px; }
+  .inbox { border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .recDot, .recWave i, .rec { animation: none; } }

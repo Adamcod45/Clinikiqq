@@ -108,7 +108,7 @@ const Inner = () => {
                 <div className={styles.apptActions}>
                   <button type="button" className={styles.mini} onClick={() => updateAppt(a.id, { status: done ? "upcoming" : "done" })}>{done ? "Undo" : "Done"}</button>
                   <button type="button" className={styles.mini} onClick={() => setModal({ editing: a })}>Move</button>
-                  <Link className={styles.mini} href={`/dashboard/doctors/messages?patient=${a.patientId}`}>Chat</Link>
+                  <Link className={styles.mini} href={`/dashboard/doctors/messages/${a.patientId}`}>Chat</Link>
                   <button type="button" className={`${styles.mini} ${styles.miniDanger}`} onClick={() => updateAppt(a.id, { status: "cancelled" })}>Cancel</button>
                 </div>
               </li>

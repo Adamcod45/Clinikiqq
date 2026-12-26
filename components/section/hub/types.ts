@@ -28,6 +28,8 @@ export type Msg = {
   text: string;
   at: string;
   sms?: boolean;
+  audio?: string; // voice note, as a data URL
+  dur?: number; // voice note length in seconds
   read: boolean;
 };
 

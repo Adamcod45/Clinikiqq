@@ -77,3 +77,9 @@ export const reminderText = (lang: string, patient: string, doctor: string, when
 };
 
 export const whenText = (iso: string) => `${dayLabel(iso)} at ${timeOf(iso)}`;
+
+export const fmtDur = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+
+// What to show in a chat list for the last message
+export const preview = (m: { text: string; audio?: string; dur?: number }) =>
+  m.audio ? `Voice note · ${fmtDur(m.dur ?? 0)}` : m.text;

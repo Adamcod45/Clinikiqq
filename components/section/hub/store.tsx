@@ -20,7 +20,7 @@ type Hub = Data & {
   addNote: (n: { patientId: string | null; text: string; followUp?: string; lang?: string }) => void;
   togglePin: (id: string) => void;
   removeNote: (id: string) => void;
-  send: (patientId: string, text: string, sms: boolean) => void;
+  send: (patientId: string, text: string, sms: boolean, voice?: { url: string; dur: number }) => void;
   markRead: (patientId: string) => void;
   typing: string | null;
 };
@@ -116,9 +116,15 @@ export const HubProvider = ({ children }: { children: ReactNode }) => {
     setData((d) => ({ ...d, notes: d.notes.filter((n) => n.id !== id) }));
   }, []);
 
-  const send: Hub["send"] = useCallback((patientId, text, sms) => {
+  const send: Hub["send"] = useCallback((patientId, text, sms, voice) => {
     const at = new Date().toISOString();
-    setData((d) => ({ ...d, msgs: [...d.msgs, { id: uid(), patientId, from: "doctor", text, at, sms, read: true }] }));
+    setData((d) => ({
+      ...d,
+      msgs: [
+        ...d.msgs,
+        { id: uid(), patientId, from: "doctor", text, at, sms: voice ? false : sms, audio: voice?.url, dur: voice?.dur, read: true },
+      ],
+    }));
     setTyping(patientId);
     timers.current.push(
       setTimeout(() => {

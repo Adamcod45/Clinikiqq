@@ -8,7 +8,7 @@ import { ME, PATIENTS, first, patientPhoto, photoOf } from "../../../data/doctor
 import { useHub } from "./store";
 import { Card, Chip, PageHead, Ring, Stat, stagger } from "./ui";
 import ApptModal from "./ApptModal";
-import { SMS_LANGS, combine, greeting, patientById, relative, sameDay, timeAgo, timeOf, toDateInput } from "./util";
+import { SMS_LANGS, combine, preview, greeting, patientById, relative, sameDay, timeAgo, timeOf, toDateInput } from "./util";
 import styles from "./Hub.module.css";
 
 const Overview = () => {
@@ -164,11 +164,11 @@ const Overview = () => {
                 const isNew = last.from === "patient" && !last.read;
                 return (
                   <li key={id}>
-                    <Link href={`/dashboard/doctors/messages?patient=${id}`} className={styles.rowLink}>
+                    <Link href={`/dashboard/doctors/messages/${id}`} className={styles.rowLink}>
                       <Avatar src={p ? patientPhoto(p) : ""} name={p?.name ?? ""} size={38} />
                       <span className={styles.rowText}>
                         <strong>{p?.name}</strong>
-                        <small>{last.from === "doctor" ? "You: " : ""}{last.text}</small>
+                        <small>{last.from === "doctor" ? "You: " : ""}{preview(last)}</small>
                       </span>
                       <span className={styles.rowMeta}>
                         <small>{timeAgo(last.at, now)}</small>
@@ -235,7 +235,7 @@ const NextUp = ({ id }: { id: string }) => {
       </div>
       <div className={styles.actions}>
         {p && <Link href={`/dashboard/doctors/patients/${encodeURIComponent(p.folderNo)}`} className={styles.ghost}>Open folder</Link>}
-        <Link href={`/dashboard/doctors/messages?patient=${a.patientId}`} className={styles.ghost}>Message</Link>
+        <Link href={`/dashboard/doctors/messages/${a.patientId}`} className={styles.ghost}>Message</Link>
         <button type="button" className={styles.primary} onClick={() => updateAppt(a.id, { status: "done" })}>Mark done</button>
       </div>
     </Card>
