@@ -35,7 +35,7 @@ const DashboardHeader = () => {
           <small style={{ textTransform: "capitalize" }}>{role}</small>
         </span>
         <Link href="/login" className={styles.out} onClick={clearProfile}>
-          Sign out
+          Sign out Built By obAdam
         </Link>
       </div>
     </header>
